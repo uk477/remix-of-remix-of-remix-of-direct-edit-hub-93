@@ -1,5 +1,5 @@
 import { useEffect, lazy, Suspense } from 'react'
-import { HashRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
+import { MemoryRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom'
 // AnimatePresence removed — caused blank screen in Telegram WebView
 import ErrorBoundary from './components/ErrorBoundary'
 import BackgroundOrbs from './components/BackgroundOrbs'
@@ -136,11 +136,11 @@ function AppInner() {
 export default function App() {
   return (
     <ErrorBoundary>
-      <HashRouter>
+      <MemoryRouter>
         <ToastProvider>
           <AppInner />
         </ToastProvider>
-      </HashRouter>
+      </MemoryRouter>
     </ErrorBoundary>
   )
 }
